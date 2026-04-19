@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>45. Typing Speed Test</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 50px; background: #f4f4f4; }
+    #text { font-size: 24px; line-height: 1.6; max-width: 700px; margin: 30px auto; user-select: none; }
+    textarea { width: 100%; max-width: 700px; height: 150px; font-size: 20px; padding: 15px; }
+    .stats { font-size: 28px; margin: 20px 0; }
+    button { padding: 15px 40px; font-size: 20px; background: #27ae60; color: white; border: none; border-radius: 50px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Yozish Tezligi Testi</h1>
+  <div id="text">Bu matnni imkon qadar tez va xatosiz yozib ko'ring. Tezlik va aniqlik hisoblanadi.</div>
+  <textarea id="input" placeholder="Bu yerga yozing..."></textarea>
+  <div class="stats">
+    Tezlik: <strong id="wpm">0</strong> so'z/min | 
+    Aniqlik: <strong id="accuracy">100</strong>%
+  </div>
+  <button onclick="resetTest()">Qayta boshlash</button>
+
+  <script>
+    const sampleText = "Bu matnni imkon qadar tez va xatosiz yozib ko'ring. Tezlik va aniqlik hisoblanadi.";
+    let startTime, timer;
+
+    document.getElementById('input').addEventListener('input', () => {
+      if (!startTime) {
+        startTime = new Date();
+        timer = setInterval(calculateSpeed, 500);
+      }
+      calculateSpeed();
+    });
+
+    function calculateSpeed() {
+      const input = document.getElementById('input').value;
+      const timeElapsed = (new Date() - startTime) / 60000; // minutlarda
+      
+      if (timeElapsed === 0) return;
+      
+      const wordsTyped = input.trim().split(/\s+/).length;
+      const wpm = Math.round(wordsTyped / timeElapsed);
+      
+      const accuracy = Math.round((input.length / sampleText.length) * 100) || 100;
+      
+      document.getElementById('wpm').textContent = wpm;
+      document.getElementById('accuracy').textContent = Math.min(accuracy, 100);
+    }
+
+    function resetTest() {
+      document.getElementById('input').value = '';
+      startTime = null;
+      clearInterval(timer);
+      document.getElementById('wpm').textContent = '0';
+      document.getElementById('accuracy').textContent = '100';
+    }
+  </script>
+</body>
+</html>
